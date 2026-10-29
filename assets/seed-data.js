@@ -98,6 +98,92 @@ Object.keys(SECTION_CATEGORIES).forEach(function (sec) {
 // (see README) so `image` is left blank and the generated icon/gradient
 // card renders instead.
 var SEED_ARTICLES = [
+{id:"dhs-employee-data-leak-department-of-peace-2026",section:"news",category:"data-breaches",
+ image:"/assets/images/articles/dhs-employee-data-leak-department-of-peace-2026-hero.jpg",
+ imageAlt:"Photo of buildings at the Nebraska Avenue Complex in Washington, D.C., a Department of Homeland Security campus",
+ images:[{url:"/assets/images/articles/dhs-employee-data-leak-department-of-peace-2026-seal.svg",alt:"Official seal of the U.S. Department of Homeland Security",fit:"contain"}],
+ date:"2026-10-29T18:00:00Z",author:"SentinelCores Desk",
+ title:"DHS Data Leak: Hackers Publish Records of More Than 40,000 Homeland Security Employees — What We Know",
+ dek:"A group calling itself the Department of Peace says it stole an internal database of more than 40,000 Department of Homeland Security employees, and a transparency nonprofit published it on October 28. DHS says it is aware of a potential breach. Okta, named by the hackers as the source, says it has no evidence of compromise.",
+ excerpt:"A hacktivist group published personnel records of roughly 40,000 to 41,000 DHS employees, including CBP, ICE and CISA staff. DHS acknowledges a potential breach; the source and full scope are unconfirmed, and Okta denies a compromise.",
+ tags:["DHS","Department of Homeland Security","Data Leak","Department of Peace","Distributed Denial of Secrets","ICE","CBP","Okta","Government Security"],featured:true,trending:true,sourceName:"CNN, CNBC, NBC News, CBC, Washington Post, UPI, Reuters",
+ severity:"critical",status:"Under Investigation",
+ keyTakeaways:["On October 28, 2026, a database covering more than 40,000 Department of Homeland Security employees was published online by the nonprofit Distributed Denial of Secrets; outlets report 40,000 to 41,000 records, and NBC says that is about 15% of DHS's roughly 260,000 direct employees","A group calling itself the Department of Peace claimed responsibility; its stated motive, per reporting, is opposition to DHS immigration enforcement","Reports say the data covers about 21,000 Customs and Border Protection staff and about 6,600 ICE workers, plus personnel from Homeland Security Investigations, the Federal Protective Service and CISA","DHS says it is aware of a potential breach and is working to address it; it has not publicly confirmed the scope, the record count or how the data was obtained","The hackers reportedly obtained the data through Okta single sign-on, but Okta says it has no evidence its data or systems were compromised, and Reuters could not corroborate the account"],
+ body:`A database containing the work details of more than 40,000 Department of Homeland Security employees was published online on October 28, 2026, in what is the third attack on a US government agency to surface in a matter of weeks. The Department of Homeland Security says it is aware of a potential breach and is working to address it. Much about how the data was taken remains unconfirmed, and parts of the hackers' account have been disputed.
+
+This report separates what is established from what is claimed. SentinelCores is not linking to the leaked data and is not naming any individual employee.
+
+## What happened
+
+Distributed Denial of Secrets, a nonprofit that publishes leaked and hacked material, posted a searchable database on October 28. A group calling itself the Department of Peace claimed it stole the information and passed it to the nonprofit. Reporting indicates the material was also shared with other researchers who built a searchable version.
+
+Outlets give slightly different sizes. CNBC and UPI report more than 41,000 DHS officials, while CBC and NBC News report roughly 40,000. NBC News says that is about 15% of the more than 260,000 people DHS directly employs. DHS has not confirmed a figure.
+
+## Who is affected
+
+According to the reporting, the records cover personnel across several DHS components:
+
+- **Customs and Border Protection (CBP):** about 21,000 people
+- **Immigration and Customs Enforcement (ICE):** about 6,600 people
+- **Also included:** Homeland Security Investigations, the Federal Protective Service and the Cybersecurity and Infrastructure Security Agency (CISA), with no counts reported
+
+NBC News' subhead says the database includes nearly a third of ICE's workforce. The article text visible to us did not support that figure, and it does not obviously reconcile with the other counts, so we treat it as unverified.
+
+[IMAGE:1]
+
+## What data was exposed
+
+Reports describe names, office and work addresses, contact details, and job descriptions or assignments. UPI's report adds that the data names dozens of operations, including undercover missions, which personnel worked on them, and the technology and vendors used. Reuters verified details for several personnel, which suggests the data is at least partly authentic. CNN reported that a source familiar with the matter confirmed information on some undercover personnel was exposed.
+
+Some reports say the records include phone numbers and emails; other summaries mention only generic "contact information." We have not been able to confirm exactly which fields are included.
+
+The exposure of personnel working on sensitive or covert assignments is the most serious element. Public identification of such employees can create risks of harassment, doxxing, stalking and physical harm, for them and for their families.
+
+## Who is behind it, and why
+
+The Department of Peace says it carried out the leak in response to DHS immigration enforcement. UPI reports the group's statement refers to a July 17 remark by DHS Secretary Markwayne Mullin about "turning up the heat." NBC News described the actors as anti-fascist activists opposed to the Trump administration. These are the group's own statements and reporters' characterizations; the group's identity has not been independently established.
+
+## How was it taken? The Okta question
+
+The hackers reportedly said they obtained the data through Okta, the single sign-on service used by DHS. That claim is disputed:
+
+- Okta said: "Okta is secure, and we have no evidence our data or systems were compromised."
+- Reuters said it could not independently corroborate the hackers' account.
+- UPI's report does not mention Okta and refers to the data being loaded into a database called "Icepick," without identifying the originating system.
+
+Until DHS or investigators say more, the attack vector is unknown. It is possible the data came from a DHS system, a contractor or a connected application rather than from Okta itself. A denial by the identity provider does not rule out stolen credentials, misconfigured access or abuse of a tenant by an attacker.
+
+## DHS response
+
+DHS said it was aware of a potential breach, takes threats to its personnel seriously and is working to address the situation swiftly and effectively, and said it would update the public as more information becomes available. We found no public DHS statement on the scope or cause.
+
+## Part of a pattern
+
+The leak lands amid a run of incidents targeting US agencies:
+
+- Last month, ShinyHunters claimed to have stolen FBI personnel data through the FBIJobs.gov portal; see our reports on the [original claim](/news/shinyhunters-fbi-breach-claim-2026/) and the [latest arrest](/news/shinyhunters-third-arrest-fbi-jobs-portal-2026/).
+- UPI reports a suspected attack on the Federal Election Commission's electronic filing system forced its website offline, halting campaign finance disclosures ahead of the November 3 midterms.
+- Our earlier report covered the [Pentagon DMDC data breach](/news/pentagon-dmdc-data-breach-2026/).
+
+These cases differ in actor and method, but they share a target: the personal and operational details of government employees.
+
+## What employees and organizations should do
+
+For affected DHS personnel and their families:
+
+- Treat unexpected calls, texts and emails referencing your job as potential social engineering, and verify through official channels.
+- Lock down personal accounts with strong, unique passwords and multi-factor authentication, and review what is publicly visible about family members.
+- Consider data-broker opt-outs and credit freezes, and report suspicious contact to your agency security office.
+
+For security teams, the open question about single sign-on is a reminder to:
+
+- Review identity-provider logs for unusual sessions, new devices and token abuse.
+- Enforce phishing-resistant MFA and shorten session lifetimes for privileged apps.
+- Limit how much personnel data any single directory or application exposes.
+
+## What remains unknown
+
+Key questions are still open: how the data was obtained, whether Okta or another vendor was involved, the exact number and type of records, and whether more material has been or will be released. SentinelCores will update this report as DHS, Okta or investigators provide confirmed information.`},
 {id:"shinyhunters-third-arrest-fbi-jobs-portal-2026",section:"news",category:"data-breaches",
  image:"/assets/images/articles/shinyhunters-fbi-breach-claim-2026-hero.jpg",
  imageAlt:"Photo of the entrance to the J. Edgar Hoover FBI Building in Washington, D.C., the FBI's headquarters",
