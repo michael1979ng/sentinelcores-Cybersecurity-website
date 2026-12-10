@@ -101,7 +101,7 @@ var SEED_ARTICLES = [
 {id:"border-systems-god-mode-vulnerabilities-2026",section:"news",category:"vulnerabilities",
  image:"/assets/images/articles/border-systems-god-mode-vulnerabilities-2026-hero.jpg",
  imageAlt:"Photo of Addis Ababa Bole International Airport Terminal 2, whose e-visa system was among the border systems found vulnerable",
- images:[{url:"/assets/images/articles/border-systems-god-mode-vulnerabilities-2026-lagos.png",alt:"Photo of Terminal 2 at Murtala Muhammed International Airport in Lagos, Nigeria"}],
+ images:[{url:"/assets/images/articles/border-systems-god-mode-vulnerabilities-2026-bmis-login.png",alt:"Login page of Nigeria's Border Management Information System (BMIS), the system the researcher says he bypassed."+" Image: Eaton Zveare / Eaton Works (eaton-works.com), used with credit."},{url:"/assets/images/articles/border-systems-god-mode-vulnerabilities-2026-bmis-code.png",alt:"Browser debugger showing the AES-GCM decryption code in the BMIS site, which the researcher used to read traveler data returned by an unauthenticated API."+" Image: Eaton Zveare / Eaton Works (eaton-works.com), used with credit."},{url:"/assets/images/articles/border-systems-god-mode-vulnerabilities-2026-ethiopia-evisa.jpg",alt:"Home page of Ethiopia's public e-visa site, whose linked admin portal exposed about 1.3 million applications."+" Image: Eaton Zveare / Eaton Works (eaton-works.com), used with credit."},{url:"/assets/images/articles/border-systems-god-mode-vulnerabilities-2026-fiji-otp.png",alt:"Fiji ImmiHub registration page next to a browser response that leaks the one-time password."+" Image: Eaton Zveare / Eaton Works (eaton-works.com), used with credit."},{url:"/assets/images/articles/border-systems-god-mode-vulnerabilities-2026-nigeria-maintenance.png",alt:"Search results showing Nigeria Immigration Service announcing maintenance on its passport platform, the first response to the disclosure."+" Image: Eaton Zveare / Eaton Works (eaton-works.com), used with credit."}],
  date:"2026-12-10T20:00:00Z",author:"SentinelCores Desk",
  title:"'God Mode at the Border': Researcher Exposes Passport and Visa System Flaws in Six Countries, Including Records of Bill Gates, Royals and CEOs",
  dek:"At Black Hat Europe on December 10, independent researcher Eaton Zveare detailed critical flaws in the immigration systems of Nigeria, Ethiopia, Fiji, Sri Lanka, Zambia and Ghana. The bugs exposed millions of passport and visa records, and in some systems allowed approving visas or editing watchlists. He says all have been fixed.",
@@ -124,16 +124,22 @@ Zveare says the work began in fall 2025 with a simple Bing search for "backoffic
 
 Independent coverage, including [Dark Reading](https://www.darkreading.com/vulnerabilities-threats/god-mode-flaws-wreak-border-control-havoc), describes the research as finding broken access control and missing authentication flaws across the six countries.
 
-[IMAGE:1]
+[IMAGE:3]
 
 ## How the flaws worked
 
 The bugs were not exotic. Most were basic access-control failures, which is what makes the findings notable.
 
 - **Nigeria's passport back offices:** The sites used Keycloak sign-in. By editing the client-side code to treat token errors as successes and hardcoding the expected roles, Zveare says he could load the back office with an ordinary consumer account. He reports access to about 830,000 international and 2.47 million domestic passport applications, including the ability to approve applications and change fees.
+[IMAGE:1]
+
 - **Nigeria's border system (BMIS):** An unauthenticated API returned traveler data, and the login check could be tricked into accepting any credentials. He reports access to watchlists, a real-time traveler list, about 5 million advance passenger records, eGate logs, deportation tools and an AI assistant. The system reportedly had multi-factor authentication and IP and country restrictions, and he says none of it prevented access.
+[IMAGE:2]
+
 - **Ethiopia:** Admin access was gained by manipulating client-side token claims and request headers. He says this exposed about 1.3 million e-visa applications and let him approve, deny or rescind visas and change fees and validity periods.
 - **Fiji:** The login flow leaked verification codes, CAPTCHA answers and one-time passwords in API responses, and changing a user ID in one request to 0 returned every application, about 26,000 by his count.
+[IMAGE:4]
+
 - **Sri Lanka:** An unauthenticated API listed users from border, police and intelligence agencies around the world, and another returned plaintext passwords. The system covers about 40,000 readmission cases.
 - **Zambia:** An exposed search web service let anyone look up passport and traveler records by name. A search for "John" returned about 87,000 results.
 - **Ghana:** A user-list API returned MD5 password hashes, and visa APIs required no authentication. He counted about 1.5 million visa applications.
@@ -159,6 +165,8 @@ Zveare says he first reported to national CERTs and, when they did not reply, to
 - **Zambia:** The CERT did not reply. A developer was emailed February 22, and the vulnerable service was taken down by February 25.
 - **Ghana:** The CERT did not reply. After several attempts, the contractor took the system down on March 10. A replacement platform launched in May, and he says he found no obvious flaws in it.
 
+[IMAGE:5]
+
 In his words, CERTs in Ethiopia, Sri Lanka, Zambia and Ghana never responded, while Nigeria and Fiji did.
 
 ## Was anyone else inside?
@@ -170,6 +178,8 @@ Zveare reports two signs of earlier intrusions, neither independently confirmed.
 Immigration systems hold passport scans, biometrics and travel histories, and in some cases control who may enter a country. The researcher notes that the same access could have enabled espionage, blackmail, identity theft and letting a person through a border or flagging them. He also says AI now makes this kind of testing possible in a day, so slow fixes carry more risk.
 
 For governments and vendors, the practical lessons are to keep sensitive back offices off the open internet, enforce authorization on the server instead of trusting client-side checks, publish a working vulnerability-disclosure contact, and fund national CERTs. Our recent coverage of the [PHP2Shell flaws](/news/php2shell-php-rce-zero-days-2026/) and the [DHS employee data leak](/news/dhs-employee-data-leak-department-of-peace-2026/) shows how quickly such gaps get exploited.
+
+Screenshots are courtesy of Eaton Zveare and are credited to Eaton Works; the airport photo is a CC0 image from Wikimedia Commons by CAPTAIN RAJU.
 
 Original research: [God Mode at the Border](https://eaton-works.com/2026/12/10/god-mode-at-the-border/), by Eaton Zveare. SentinelCores will update this report if any government comments or confirms its own investigation.`},
 {id:"dhs-employee-data-leak-department-of-peace-2026",section:"news",category:"data-breaches",
