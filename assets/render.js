@@ -34,7 +34,7 @@
   function readingTime(md) { var words = String(md || '').trim().split(/\s+/).length; return Math.max(1, Math.round(words / 200)); }
   function catName(slug) { return CAT_NAMES()[slug] || slug; }
   function catHue(slug) { var h = 0; for (var i = 0; i < slug.length; i++) h = (h * 31 + slug.charCodeAt(i)) % 360; return h; }
-  function catStyle(slug) { var h = catHue(slug); return 'color:hsl(' + h + ',45%,32%);background:hsl(' + h + ',55%,92%)'; }
+  function catStyle(slug) { var h = catHue(slug); return 'color:hsl(' + h + ',62%,78%);background:hsl(' + h + ',38%,20%)'; }
   function iconForCat(slug) {
     var map = {
       'data-breaches': '&#128274;', ransomware: '&#128128;', vulnerabilities: '&#9888;', malware: '&#128027;',
